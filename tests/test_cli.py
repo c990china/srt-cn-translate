@@ -141,6 +141,19 @@ def test_verify_does_not_crash_under_gbk_pipe(target_srt, zh_dir, tmp_path):
     assert b"UnicodeEncodeError" not in r.stderr
 
 
+def test_help_does_not_crash_under_non_utf8_console():
+    """回归：英文 Windows（cp1252）上，含中文的帮助与参数报错曾可能 UnicodeEncodeError。"""
+    for args in (["--help"], ["no-such-command"]):
+        r = subprocess.run([sys.executable, "-m", "srt_cn_translate", *args],
+                           capture_output=True,
+                           env={**os.environ, "PYTHONIOENCODING": "cp1252"}, check=False)
+        assert b"UnicodeEncodeError" not in r.stderr, args
+    assert subprocess.run([sys.executable, "-m", "srt_cn_translate", "--help"],
+                          capture_output=True,
+                          env={**os.environ, "PYTHONIOENCODING": "cp1252"}, check=False
+                          ).returncode == 0
+
+
 def test_scripts_launcher_keeps_zero_install_usage(target_srt):
     r = subprocess.run(
         [sys.executable, str(REPO_ROOT / "scripts" / "srt_tools.py"), "probe", str(target_srt)],
