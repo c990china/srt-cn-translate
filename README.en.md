@@ -4,6 +4,7 @@
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![PyPI](https://img.shields.io/pypi/v/srt-cn-translate)](https://pypi.org/project/srt-cn-translate/)
 
 **Turn a foreign-language `.srt` into two deliverables — a Chinese-only track and an English + Chinese bilingual track — keeping the source cue numbers and timecodes 100% intact, with machine checks at every step.**
 
