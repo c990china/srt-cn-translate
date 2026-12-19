@@ -1,6 +1,14 @@
 __pycache__/
 *.py[cod]
 
+# 构建产物与本地环境
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
 # 工作目录
 _work/
 out/

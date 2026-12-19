@@ -1,14 +1,16 @@
 ---
 name: srt-cn-translate
-version: 1.0
+version: 1.1
 description: 把外文影视字幕（.srt）做成「纯中文」+「中英双语」两份成品，编号与时间轴 100% 沿用源英文轨。含 SubHD 程序化下载现成中字、时间轴漂移校验、参考译文对齐、分批审校翻译、机械自检全流程。触发词：字幕翻译、中文字幕、中英双语字幕、srt 翻译、给字幕做中文、双语字幕制作、字幕三件套、subhd 下载字幕。
 agent_created: true
 ---
 
 # 字幕翻译流水线（外文 → 中文单语 + 中英双语）
 
-> 版本：v1.0　最后更新：2026-10-06
+> 版本：v1.1　最后更新：2026-12-19
 > 配套脚本：`scripts/srt_tools.py`（probe / align / assemble / verify 四个子命令）
+> 调用方式：已 `pip install srt-cn-translate` 时用 `srt-cn-translate <子命令>`；
+> 克隆仓库零安装时用 `python scripts/srt_tools.py <子命令>`。下文命令按后者书写，二者等价。
 
 ## 何时用
 

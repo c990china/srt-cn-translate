@@ -1,0 +1,51 @@
+name: Bug 报告 / Bug report
+description: 某个子命令的行为不符合预期 / A subcommand does not behave as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请把下面各项尽量填全——**能复现的问题才会被修**。
+        Thanks for the report! Please fill in every section; issues we can reproduce are the ones that get fixed.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么 / What happened
+      description: 期望结果 vs 实际结果 / Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: 复现命令 / Command to reproduce
+      render: shell
+      placeholder: srt-cn-translate verify "target.[eng].srt" out.zh-CN.srt out.zh-en.srt
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: 完整输出 / Full output
+      description: 请贴终端里的原始输出，不要截图 / Paste the raw terminal output rather than a screenshot
+      render: text
+  - type: textarea
+    id: sample
+    attributes:
+      label: 最小样例 / Minimal sample
+      description: 能复现问题的最小 .srt / .json 片段（请勿贴有版权的整份字幕）/ The smallest .srt or .json snippet that reproduces it (no copyrighted subtitles, please)
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / Version
+      description: srt-cn-translate --version 的输出 / Output of `srt-cn-translate --version`
+      placeholder: srt-cn-translate 1.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 操作系统与 Python 版本 / OS and Python version
+      placeholder: Windows 11 · Python 3.12
+    validations:
+      required: true
