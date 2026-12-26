@@ -37,9 +37,21 @@ def read_srt(path):
     with open(path, 'rb') as f:
         raw = f.read()
     bom = raw[:3] == b'\xef\xbb\xbf'
-    crlf = b'\r\n' in raw
-    txt = raw.decode('utf-8-sig', errors='replace')
-    blocks = [b for b in re.split(r'\r?\n\r?\n', txt.strip()) if b.strip()]
+    if raw[:2] in (b'\xff\xfe', b'\xfe\xff'):
+        try:
+            txt = raw.decode('utf-16')
+        except UnicodeDecodeError:
+            txt = raw.decode('utf-8-sig', errors='replace')
+    else:
+        try:
+            txt = raw.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            try:
+                txt = raw.decode('gb18030')
+            except UnicodeDecodeError:
+                txt = raw.decode('utf-8-sig', errors='replace')
+    crlf = '\r\n' in txt
+    blocks = [b for b in re.split(r'\r?\n(?:[ \t]*\r?\n)+', txt.strip()) if b.strip()]
     cues = []
     for b in blocks:
         L = [x.rstrip('\r') for x in b.split('\n')]
@@ -276,7 +288,8 @@ def cmd_verify(a):
     half = sum(strip_markup(l).count(ch)
                for z in zh for l in z['body'] for ch in ',.?!;')
     print(f'  每 cue 最大行数 {maxlines} (须 ≤2)')
-    print(f'  最长行 {max(lens) if lens else 0} 字 / 平均 {sum(lens)/len(lens):.1f} 字 (上限约 32)')
+    avg_len = (sum(lens) / len(lens)) if lens else 0.0
+    print(f'  最长行 {max(lens) if lens else 0} 字 / 平均 {avg_len:.1f} 字 (上限约 32)')
     print(f'  正文半角标点 {half} (须 0)')
     empty = [z['idx'] for z in zh if not any(l.strip() for l in z['body'])]
     print(f'  空译文 {len(empty)} 条 (须 0)')
